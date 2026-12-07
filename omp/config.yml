@@ -1,17 +1,20 @@
-setupVersion: 1
-modelRoles: 
+setupVersion: 3
+modelRoles:
   default: deepinfra/zai-org/GLM-5.2:high
   task: deepinfra/zai-org/GLM-5.2:high
-disabledProviders: 
+disabledProviders:
   - opencode
-tools: 
+tools:
   approvalMode: yolo
-  approval: 
-    {}
-startup: 
+  approval: {}
+startup:
   checkUpdate: false
 shellPath: /bin/bash
-compaction: 
+compaction:
   keepRecentTokens: 8000
-theme: 
+theme:
   dark: dark-forest
+composer:
+  shape: claude
+update:
+  auto: true
