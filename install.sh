@@ -325,6 +325,7 @@ if [ -d "$REPO_DIR/omp" ]; then
   link "$OMP_AGENT/lsp.json"    "$REPO_DIR/omp/lsp.json"
   link "$OMP_AGENT/extensions"  "$REPO_DIR/omp/extensions"
   link "$OMP_AGENT/skills"      "$REPO_DIR/omp/skills"
+  link "$OMP_AGENT/rules"       "$REPO_DIR/omp/rules"
 fi
 
 # ---------------------------------------------------------------------------

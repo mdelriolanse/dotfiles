@@ -1,7 +1,12 @@
 setupVersion: 3
 modelRoles:
-  default: deepinfra/zai-org/GLM-5.2:high
   task: deepinfra/zai-org/GLM-5.2:high
+  advisor: anthropic/claude-fable-5-2:high
+  tiny: deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017:high
+  smol: deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017:high
+  default: anthropic/claude-opus-5-5:high
+  plan: anthropic/claude-fable-5-2:high
+  commit: anthropic/claude-fable-5-2
 disabledProviders:
   - opencode
 tools:
@@ -13,8 +18,36 @@ shellPath: /bin/bash
 compaction:
   keepRecentTokens: 8000
 theme:
-  dark: dark-forest
+  dark: dark-gruvbox
 composer:
   shape: claude
 update:
   auto: true
+hideThinkingBlock: true
+security:
+  enabled: true
+disabledExtensions:
+  - skill:remotion-docs
+  - skill:remotion-elements
+  - skill:remotion-interactivity
+  - skill:remotion-license
+  - skill:remotion-maps
+  - skill:remotion-markup
+  - skill:remotion-multimedia
+  - skill:remotion-render
+  - skill:remotion-saas
+  - skill:remotion-studio
+  - skill:remotion-upgrade
+  - skill:remotion-captions
+  - skill:remotion-create
+  - skill:remotion-best-practices
+display:
+  showTokenUsage: true
+  showTurnTime: true
+memory:
+  backend: off
+autolearn:
+  enabled: false
+mnemopi:
+  proactiveLinking: false
+  enhancedRecall: true
