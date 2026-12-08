@@ -326,6 +326,19 @@ if [ -d "$REPO_DIR/omp" ]; then
   link "$OMP_AGENT/extensions"  "$REPO_DIR/omp/extensions"
   link "$OMP_AGENT/skills"      "$REPO_DIR/omp/skills"
   link "$OMP_AGENT/rules"       "$REPO_DIR/omp/rules"
+  # Language servers named in omp/lsp.json that npm provides (clangd/rust-analyzer
+  # come with Xcode/rustup). npm's global bin is not on PATH here, so link the two
+  # binaries into ~/.local/bin the same way node/npm are.
+  if command -v npm >/dev/null 2>&1; then
+    NPM_BIN="$(npm prefix -g)/bin"
+    [ -x "$NPM_BIN/pyright-langserver" ] && [ -x "$NPM_BIN/typescript-language-server" ] \
+      || npm install -g pyright typescript-language-server typescript >/dev/null \
+      || warn "npm install of omp language servers failed"
+    link "$HOME/.local/bin/pyright-langserver"         "$NPM_BIN/pyright-langserver"
+    link "$HOME/.local/bin/typescript-language-server" "$NPM_BIN/typescript-language-server"
+  else
+    warn "npm missing: skipping omp language servers (pyright, typescript-language-server)"
+  fi
 fi
 
 # ---------------------------------------------------------------------------
