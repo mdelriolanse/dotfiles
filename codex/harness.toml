@@ -8,3 +8,6 @@
 
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
+
+[mcp_servers.context7]
+url = "https://mcp.context7.com/mcp"

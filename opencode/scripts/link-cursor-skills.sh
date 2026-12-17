@@ -1,22 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Links all skills in the opencode config to ~/.cursor/skills, so that
-# they are available as global Cursor Agent Skills.
-#
-# Two passes. The opencode tree is the base, then cursor/dot-cursor/skills is
-# overlaid on top: a skill present in both wins from the Cursor tree. Skills
-# that name harness-specific machinery (the Agent/Task tool, subagent types,
-# background dispatch) ship a per-harness copy, and the opencode copy tells the
-# agent it is running in OpenCode and to shell out to `opencode run` — wrong,
-# and actively misleading, inside Cursor.
+# Links omp/skills into ~/.cursor/skills (Cursor IDE and Cursor CLI).
+# cursor/dot-cursor/skills, when present, overlays a same-named skill.
+# Do not target ~/.cursor/skills-cursor: Cursor reserves that for built-ins.
 #
 # NOTE: the destination is ~/.cursor/skills, Cursor's *personal* skills dir.
 # Do not target ~/.cursor/skills-cursor: Cursor reserves that for its own
 # built-in skills and prunes anything it did not put there.
 
-REPO="$(cd "$(dirname "$0")/.." && pwd)"
-CURSOR_SKILLS="$(cd "$REPO/.." && pwd)/cursor/dot-cursor/skills"
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+CURSOR_SKILLS="$ROOT/cursor/dot-cursor/skills"
 DEST="$HOME/.cursor/skills"
 
 mkdir -p "$DEST"
@@ -52,5 +46,5 @@ link_tree() {
   done
 }
 
-link_tree "$REPO/skills" ""
+link_tree "$ROOT/omp/skills" ""
 link_tree "$CURSOR_SKILLS" "cursor override"

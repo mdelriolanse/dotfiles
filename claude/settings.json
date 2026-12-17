@@ -3,7 +3,42 @@
     "defaultMode": "auto"
   },
   "model": "opus",
-  "hooks": {},
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'exec node \"$HOME/.claude/hooks/wiki.mjs\" claude SessionStart'",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'exec node \"$HOME/.claude/hooks/wiki.mjs\" claude UserPromptSubmit'",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'exec node \"$HOME/.claude/hooks/wiki.mjs\" claude PostToolUse'",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  },
   "enableWorkflows": true,
   "enabledPlugins": {
     "rust-analyzer-lsp@claude-plugins-official": true,

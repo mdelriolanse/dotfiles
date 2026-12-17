@@ -66,7 +66,7 @@ link "$HOME/.config/Cursor/User/snippets"          "$REPO_DIR/cursor/User/snippe
 link "$HOME/.cursor/argv.json"                     "$REPO_DIR/cursor/dot-cursor/argv.json"
 link "$HOME/.cursor/cli-config.json"               "$REPO_DIR/cursor/dot-cursor/cli-config.json"
 link "$HOME/.cursor/hooks.json"                    "$REPO_DIR/cursor/dot-cursor/hooks.json"
-link "$HOME/.cursor/hooks"                         "$REPO_DIR/cursor/dot-cursor/hooks"
+link "$HOME/.cursor/hooks"                         "$REPO_DIR/hooks"
 # Not linked: never-push, gh-cli-preference, commit-message-style.
 # The user-prompt copies of push/gh/commit style live in git-commit and pull-requests.
 mkdir -p "$HOME/.cursor/rules"
@@ -86,6 +86,7 @@ link "$HOME/.cursor/USER_RULES.md"                 "$REPO_DIR/cursor/dot-cursor/
 # MCP registration needs the claude CLI and lives in section 6.
 link "$HOME/.claude/settings.json"                 "$REPO_DIR/claude/settings.json"
 link "$HOME/.claude/skills"                        "$REPO_DIR/claude/skills"
+link "$HOME/.claude/hooks"                         "$REPO_DIR/hooks"
 link "$HOME/.claude/CLAUDE.md"                      "$REPO_DIR/claude/CLAUDE.md"
 link "$HOME/.claude/agents"                        "$REPO_DIR/claude/agents"
 if [ -L "$HOME/.claude/commands" ]; then
@@ -93,11 +94,11 @@ if [ -L "$HOME/.claude/commands" ]; then
   ok "removed stale ~/.claude/commands symlink"
 fi
 # NOTE: herdr is wired in section 6c, not here.
-# NOTE: ~/.cursor/commands is NOT centralized. opencode/skills is the single
-# source of truth; those skills are deployed to ~/.cursor/skills by
-# link-cursor-skills.sh (step 5). A skill behaves as a /slash command in Cursor
-# when its frontmatter sets `disable-model-invocation: true`; otherwise it
-# auto-invokes. Remove any stale ~/.cursor/commands symlink from older installs.
+# NOTE: ~/.cursor/commands is NOT centralized. omp/skills is the source of
+# truth and is linked into ~/.cursor/skills by link-cursor-skills.sh.
+# skills-cursor stays Cursor's built-in directory. A skill is a slash command
+# when its frontmatter sets `disable-model-invocation: true`. Remove any stale
+# ~/.cursor/commands symlink from older installs.
 if [ -L "$HOME/.cursor/commands" ]; then
   rm -f "$HOME/.cursor/commands"
   ok "removed stale ~/.cursor/commands symlink (skills now cover commands)"
@@ -169,8 +170,11 @@ if [ ! -e "$MCP_REAL" ]; then
 fi
 link "$HOME/.cursor/mcp.json" "$MCP_REAL"
 
-# User skills, MCPs, and commands for Cursor/Claude/opencode are empty until
-# omp is translated. Do not relink opencode/skills into ~/.cursor/skills.
+if [ -f "$REPO_DIR/opencode/scripts/link-cursor-skills.sh" ]; then
+  bash "$REPO_DIR/opencode/scripts/link-cursor-skills.sh" \
+    && ok "Cursor skills linked from omp/skills" \
+    || warn "Cursor skill link failed"
+fi
 
 # ---------------------------------------------------------------------------
 # 5b. Hermes agent (~/.hermes)
@@ -341,6 +345,17 @@ fi
 #     -c is session-only. Line replace/insert only; never rewrite from a parse.
 # ---------------------------------------------------------------------------
 link "$HOME/.codex/AGENTS.md" "$REPO_DIR/codex/AGENTS.md"
+link "$HOME/.codex/hooks.json" "$REPO_DIR/codex/hooks.json"
+link "$HOME/.codex/hooks" "$REPO_DIR/hooks"
+if [ -d "$REPO_DIR/omp/skills" ]; then
+  mkdir -p "$HOME/.codex/skills"
+  for skill_dir in "$REPO_DIR/omp/skills"/*/; do
+    [ -d "$skill_dir" ] || continue
+    skill_name="$(basename "$skill_dir")"
+    [ "$skill_name" = ".system" ] && continue
+    link "$HOME/.codex/skills/$skill_name" "$skill_dir"
+  done
+fi
 CODEX_HARNESS="$REPO_DIR/codex/harness.toml"
 CODEX_CFG="$HOME/.codex/config.toml"
 if [ -f "$CODEX_HARNESS" ]; then
@@ -382,6 +397,13 @@ if [ -f "$CODEX_HARNESS" ]; then
     upsert_toml_top_level "$CODEX_CFG" "$key" "$value"
   done < "$CODEX_HARNESS"
   ok "Codex harness upserted into ~/.codex/config.toml"
+  if grep -q '^\[mcp_servers\.context7\]' "$CODEX_HARNESS"; then
+    if [ ! -f "$CODEX_CFG" ] || ! grep -q '^\[mcp_servers\.context7\]' "$CODEX_CFG"; then
+      printf '\n' >> "$CODEX_CFG"
+      awk 'BEGIN{p=0} /^\[mcp_servers\.context7\]/{p=1} p{print}' "$CODEX_HARNESS" >> "$CODEX_CFG"
+      ok "Codex MCP context7 appended"
+    fi
+  fi
 else
   warn "codex/harness.toml missing — skip Codex harness"
 fi

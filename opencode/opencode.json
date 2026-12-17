@@ -170,7 +170,16 @@
     }
   },
   "plugin": [
-    "./plugins/ssh-agent-bridge.ts"
+    "./plugins/ssh-agent-bridge.ts",
+    "./plugins/wiki-hooks.ts"
   ],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
   "shell": "/bin/bash"
 }
