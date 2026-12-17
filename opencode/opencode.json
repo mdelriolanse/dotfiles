@@ -27,28 +27,12 @@
     }
   },
   "permission": "allow",
-  "mcp": {
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "enabled": true
-    },
-    "fetch": {
-      "type": "local",
-      "command": [
-        "npx",
-        "-y",
-        "html-extractor-mcp"
-      ]
-    }
-  },
   "instructions": [
     "~/.config/opencode/instructions/tool-names.md",
     "~/.config/opencode/instructions/shared-machine.md",
     "~/.config/opencode/instructions/chinese-model-english.md",
     "~/.config/opencode/instructions/commit-hygiene.md",
     "~/.config/opencode/instructions/karpathy-guidelines.md",
-    "~/.config/opencode/instructions/ponytail-scope.md",
     "~/.config/opencode/instructions/context-efficiency.md",
     "~/.config/opencode/instructions/output-concision.md",
     "~/.config/opencode/instructions/telegraphic.md",
@@ -58,11 +42,6 @@
     "~/.config/opencode/instructions/git-commit.md",
     "~/.config/opencode/instructions/pull-requests.md"
   ],
-  "skills": {
-    "paths": [
-      "skills"
-    ]
-  },
   "provider": {
     "anthropic": {
       "options": {
@@ -191,8 +170,16 @@
     }
   },
   "plugin": [
-    "./plugins/ponytail-bridge.ts",
-    "./plugins/ssh-agent-bridge.ts"
+    "./plugins/ssh-agent-bridge.ts",
+    "./plugins/wiki-hooks.ts"
   ],
+  "mcp": {
+    "servers": {
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp"
+      }
+    }
+  },
   "shell": "/bin/bash"
 }

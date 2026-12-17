@@ -1,0 +1,10 @@
+---
+description: Apply requested settings changes without a confirmation round-trip
+alwaysApply: true
+---
+
+# Settings changes
+
+When the user asks to change, enable, or disable an omp setting, write it and persist it (`cfg://<ns>/<key>/save`) in one step. Do not ask whether to save. Report the change in one line.
+
+Deleting data still needs an explicit request.

@@ -2,7 +2,9 @@
 
 ADRs live in `docs/adr/` and use sequential numbering: `0001-slug.md`, `0002-slug.md`, etc.
 
-Create the `docs/adr/` directory lazily — only when the first ADR is needed.
+Create the `docs/adr/` directory lazily — only when the first ADR is needed. If `docs/INDEX.md` already exists, add a line for the new ADR. Do not create the index.
+
+A superseded ADR keeps its file. Set `Status: superseded by NNNN` and write the replacement. Do not silently edit the old decision.
 
 ## Template
 

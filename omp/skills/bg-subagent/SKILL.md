@@ -1,6 +1,6 @@
 ---
 name: bg-subagent
-description: Launch a subagent in the background (non-blocking) with an optional model override. Use when the user types /bg-subagent, or asks to run work in the background, kick something off in parallel, or dispatch an agent without waiting on it.
+description: Launch a subagent in the background (non-blocking). Use when the user types /bg-subagent, or asks to run work in the background, kick something off in parallel, or dispatch an agent without waiting on it.
 disable-model-invocation: true
 ---
 
@@ -16,7 +16,7 @@ This copy runs in omp (Oh My Pi). Map Claude Code terms as follows:
 |---|---|
 | `Agent` tool | `omp -p` (shell-backgrounded with `&`) |
 | `run_in_background: true` | `omp -p --no-session ... &` (then `wait $!`) |
-| `model: opus` | `omp -p --model glm-5-2-nvfp4:high` |
+| `model: opus` | omit `--model` (omp default); `--model <id>` only when the user names a model in the prompt |
 | `subagent_type: general-purpose` | (default; omp print mode uses the default agent) |
 | `isolation: "worktree"` | `git worktree add` (manual, see below) |
 | harness re-invokes you when done | `wait $PID` (blocks until process exits) |
@@ -25,16 +25,14 @@ This copy runs in omp (Oh My Pi). Map Claude Code terms as follows:
 
 ```
 /bg-subagent <task prompt>
-/bg-subagent <task prompt> --model glm-5-2-nvfp4:high
 /bg-subagent <task prompt> --worktree
 ```
 
-Everything before the first `--flag` is the task prompt. Flags are optional and
-may appear in any order.
+Everything before `--worktree` is the task prompt.
 
-| Flag | Default | Meaning |
-|---|---|---|
-| `--model` | `glm-5-2-nvfp4:high` | Model for the subagent (with thinking suffix). |
+**Model:** omit `--model` so omp uses its configured default. Pass `--model <id>`
+only when the user names a model in the prompt; use the exact id from
+`omp models`. If it isn't listed, ask: never substitute a different model.
 
 ## What to do
 
@@ -47,8 +45,8 @@ may appear in any order.
 
    ```bash
    CMD="omp -p --no-session --cwd \"$PWD\""
-   # --model
-   CMD="$CMD --model \"$MODEL_ID\""
+   # only if the user named a model in the prompt
+   [ -n "$MODEL_ID" ] && CMD="$CMD --model \"$MODEL_ID\""
    # the prompt (quoted)
    CMD="$CMD \"$TASK_BRIEF\""
    ```
@@ -74,7 +72,7 @@ may appear in any order.
    Report in one line and stop:
 
    ```
-   Launched: <task, 6 words> on <model> (PID $PID). Running in background.
+   Launched: <task, 6 words> on <model, or "omp default"> (PID $PID). Running in background.
    ```
 
 4. **Waiting.** Unlike Claude Code's harness callback, you must explicitly `wait`

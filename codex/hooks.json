@@ -1,0 +1,42 @@
+{
+  "description": "Wiki index, review pages, and qmd update. Same behavior as omp/extensions/wiki-hooks.ts.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'exec node \"$HOME/.codex/hooks/wiki.mjs\" codex SessionStart'",
+            "timeout": 20,
+            "additionalContextLimit": 8000
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'exec node \"$HOME/.codex/hooks/wiki.mjs\" codex UserPromptSubmit'",
+            "timeout": 20,
+            "additionalContextLimit": 8000
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'exec node \"$HOME/.codex/hooks/wiki.mjs\" codex PostToolUse'",
+            "timeout": 20,
+            "additionalContextLimit": 8000
+          }
+        ]
+      }
+    ]
+  }
+}

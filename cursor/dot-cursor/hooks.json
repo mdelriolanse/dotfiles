@@ -2,21 +2,16 @@
   "version": 1,
   "hooks": {
     "sessionStart": [
-      {
-        "command": "./hooks/ocr-served"
-      },
-      {
-        "command": "./hooks/ponytail-session-start"
-      },
-      {
-        "command": "bash \"$HOME/.cursor/herdr-agent-state.sh\" session"
-      }
+      { "command": "node ./hooks/wiki.mjs cursor sessionStart" }
     ],
     "beforeSubmitPrompt": [
-      {
-        "command": "./hooks/ponytail-before-submit",
-        "matcher": "UserPromptSubmit"
-      }
+      { "command": "node ./hooks/wiki.mjs cursor beforeSubmitPrompt" }
+    ],
+    "postToolUse": [
+      { "command": "node ./hooks/wiki.mjs cursor postToolUse" }
+    ],
+    "afterFileEdit": [
+      { "command": "node ./hooks/wiki.mjs cursor afterFileEdit" }
     ]
   }
 }

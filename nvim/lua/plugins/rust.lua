@@ -10,6 +10,10 @@ return {
     version = '^6',
     lazy = false, -- the plugin manages its own ftplugin loading
     ft = { 'rust' },
+    keys = {
+      { '<leader>dd', '<cmd>RustLsp debuggables<cr>', ft = 'rust', desc = 'Debug: Pick Rust target (debuggables)' },
+      { '<leader>dD', '<cmd>RustLsp debug<cr>', ft = 'rust', desc = 'Debug: Rust test/target under cursor' },
+    },
     init = function()
       -- Configure before the plugin's ftplugin runs.
       vim.g.rustaceanvim = {

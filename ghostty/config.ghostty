@@ -1,6 +1,7 @@
 # Use the non-Mono JetBrainsMono Nerd Font so powerline separators (e.g. the
 # rounded caps) render at their natural double-width and stay rounded.
 # The "Mono" variant force-fits every glyph into one cell and clips the curves.
+font-family = "Nordwand Mono"
 font-family = "JetBrainsMono Nerd Font"
 font-size = 11
 
@@ -10,8 +11,12 @@ font-size = 11
 # see-through amount; background-blur frosts whatever is behind it (needs a
 # compositor that supports it: KWin/KDE, Hyprland, macOS). Cinnamon will
 # honor opacity but ignore the blur radius.
-background-opacity = 0.90
+background-opacity = 0.60
 background-blur = 64
+# macOS native fullscreen moves the window to its own Space with a black
+# backdrop, so transparency has nothing to show. Non-native fullscreen keeps
+# the window on the desktop Space and the glass effect intact.
+macos-non-native-fullscreen = true
 
 # --- Gruvbox dark colorscheme (morhetz) ---------------------------------
 # background pushed toward black (from gruvbox bg0 #282828) so the tint stays
