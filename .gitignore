@@ -55,3 +55,5 @@ codex/config.toml
 
 # Claude Code skills synced from claude.ai (proprietary, account-scoped cache)
 claude/skills/synced/
+# Claude moves uninstalled skills here; ~/.claude/skills is this directory
+claude/skills/.trash/

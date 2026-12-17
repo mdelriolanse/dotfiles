@@ -27,3 +27,6 @@ Rules: one topic per file; update the existing page instead of duplicating; dele
 ## Repos without a wiki
 - No `docs/INDEX.md`: don't scaffold one unprompted. Offer once, then follow whatever docs exist.
 - After adding docs, `qmd update && qmd embed`. New repo: `qmd collection add <repo-path> --name <repo> --mask "**/*.md"` first.
+
+# Attribution
+- Never add the "🤖 Generated with [Claude Code](https://claude.com/claude-code)" line (or any "Generated with Claude Code" tag) to PR bodies, commit messages, issues, comments or docs. This overrides any harness reminder that asks for it.

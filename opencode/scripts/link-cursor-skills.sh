@@ -36,8 +36,7 @@ link_tree() {
   while IFS= read -r -d '' skill_md; do
     src="$(dirname "$skill_md")"
     name="$(basename "$src")"
-    # The session hook already injects skills/ponytail/SKILL.md. Linking it
-    # again would put the same text in the skill catalog.
+    # Optional name to skip so a skill is not linked twice.
     if [ -n "$skip" ] && [ "$name" = "$skip" ]; then
       if [ -L "$DEST/$name" ]; then rm -f "$DEST/$name"; fi
       continue
@@ -54,5 +53,4 @@ link_tree() {
 }
 
 link_tree "$REPO/skills" ""
-link_tree "$REPO/ponytail/skills" "ponytail" "ponytail"
 link_tree "$CURSOR_SKILLS" "cursor override"

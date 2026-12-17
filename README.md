@@ -56,9 +56,6 @@ claude/settings.json     -> ~/.claude/settings.json    (individual items only â€
 claude/skills/           -> ~/.claude/skills            ~/.claude holds runtime
 claude/CLAUDE.md         -> ~/.claude/CLAUDE.md         state, never whole-dir)
 claude/agents/           -> ~/.claude/agents
-claude/hooks/wiki-*.sh   -> ~/.claude/hooks/           (repo-wiki hooks; omp runs the
-                                                        same scripts via
-                                                        omp/extensions/wiki-hooks.ts)
 claude/mcp.json.example  materialized -> claude/mcp.json (gitignored), then
                          registered into Claude's user scope by install.sh
 omp/*                    -> ~/.omp/agent/*             (7 individual items;
@@ -147,7 +144,7 @@ and are consumed two ways:
 
   Skills are written for Claude Code and carry a `## <harness> harness` mapping
   table for every other harness. Only the five that name harness machinery
-  (`best-of-n`, `bg-subagent`, `deep-review`, `resolve-review`,
+  (`best-of-n`, `bg-subagent`, `deep-review`,
   `second-opinion`) need a Cursor copy â€” the opencode copy of those tells the
   agent it is running in OpenCode and to shell out to `opencode run`, which is
   wrong in Cursor. The other 34 are harness-neutral and link straight through.

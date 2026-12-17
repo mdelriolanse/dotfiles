@@ -4,7 +4,7 @@ modelRoles:
   advisor: anthropic/claude-fable-5-2:high
   tiny: deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017:high
   smol: deepinfra/deepseek-ai/DeepSeek-V4.1-Flash-1017:high
-  default: anthropic/claude-opus-5-5:high
+  default: cursor/grok-4.7-500k-fast:xhigh
   plan: anthropic/claude-fable-5-2:high
   commit: anthropic/claude-fable-5-2
 disabledProviders:

@@ -71,27 +71,23 @@ link "$HOME/.cursor/hooks"                         "$REPO_DIR/cursor/dot-cursor/
 # The user-prompt copies of push/gh/commit style live in git-commit and pull-requests.
 mkdir -p "$HOME/.cursor/rules"
 for rule in shared-machine chinese-model-english codebase-discovery \
-  commit-hygiene karpathy-guidelines ponytail-scope \
+  commit-hygiene karpathy-guidelines \
   context-efficiency output-concision telegraphic concision-scope \
   affirmative browser-verify git-commit pull-requests; do
   link "$HOME/.cursor/rules/$rule.mdc" "$REPO_DIR/cursor/dot-cursor/rules/$rule.mdc"
 done
 link "$HOME/.cursor/USER_RULES.md"                 "$REPO_DIR/cursor/dot-cursor/USER_RULES.md"
-link "$HOME/.cursor/skills-cursor"                 "$REPO_DIR/cursor/dot-cursor/skills-cursor"
+# skills-cursor is Cursor's built-in set. Do not point it at the repo.
 # Claude Code: symlink individual items only — ~/.claude is a real dir holding
 # runtime state, so we must never replace the whole directory. Claude Code has its
 # OWN committed config under claude/ (skills copied from opencode, CLAUDE.md, and
 # mcp.json.example). settings.json, skills/, agents/, and CLAUDE.md are
 # pure symlinks here;
-# MCP registration + the ponytail plugin need the claude CLI and live in section 6.
+# MCP registration needs the claude CLI and lives in section 6.
 link "$HOME/.claude/settings.json"                 "$REPO_DIR/claude/settings.json"
 link "$HOME/.claude/skills"                        "$REPO_DIR/claude/skills"
 link "$HOME/.claude/CLAUDE.md"                      "$REPO_DIR/claude/CLAUDE.md"
 link "$HOME/.claude/agents"                        "$REPO_DIR/claude/agents"
-# Claude hooks: link files, not the dir (~/.claude/hooks also holds runtime logs + other hooks).
-for h in wiki-context.sh wiki-objection.sh wiki-capture.sh herdr-tab-title.sh; do
-  link "$HOME/.claude/hooks/$h"                   "$REPO_DIR/claude/hooks/$h"
-done
 if [ -L "$HOME/.claude/commands" ]; then
   rm -f "$HOME/.claude/commands"
   ok "removed stale ~/.claude/commands symlink"
@@ -173,14 +169,8 @@ if [ ! -e "$MCP_REAL" ]; then
 fi
 link "$HOME/.cursor/mcp.json" "$MCP_REAL"
 
-# ---------------------------------------------------------------------------
-# 5. Regenerate derived Cursor skills (symlinks into opencode/skills)
-# ---------------------------------------------------------------------------
-if [ -x "$REPO_DIR/opencode/scripts/link-cursor-skills.sh" ]; then
-  info "Linking opencode skills into ~/.cursor/skills ..."
-  "$REPO_DIR/opencode/scripts/link-cursor-skills.sh" >/dev/null 2>&1 && ok "cursor skills linked" \
-    || warn "skill linking failed (non-fatal)"
-fi
+# User skills, MCPs, and commands for Cursor/Claude/opencode are empty until
+# omp is translated. Do not relink opencode/skills into ~/.cursor/skills.
 
 # ---------------------------------------------------------------------------
 # 5b. Hermes agent (~/.hermes)
@@ -246,8 +236,8 @@ fi
 # 6. Claude Code — its own committed config lives under claude/ (skills copied
 #    from opencode, CLAUDE.md, mcp.json.example). skills/ + CLAUDE.md + settings
 #    are already symlinked in section 1. This section handles the two things that
-#    need the `claude` CLI: MCP registration (user scope can't be symlinked) and
-#    the ponytail plugin. Idempotent; no-ops cleanly when the CLI is absent.
+#    need the `claude` CLI: MCP registration (user scope can't be symlinked).
+#    Idempotent; no-ops cleanly when the CLI is absent.
 # ---------------------------------------------------------------------------
 if command -v claude >/dev/null 2>&1; then
   info "Configuring Claude Code ..."
@@ -287,22 +277,6 @@ if command -v claude >/dev/null 2>&1; then
     warn "claude MCP skipped (need jq + claude/mcp.json)"
   fi
 
-  # 6.2 ponytail: install its native Claude Code plugin (commands, hooks, modes).
-  #     `marketplace add` wants the dir CONTAINING .claude-plugin/marketplace.json
-  #     (the repo root), not the .claude-plugin dir itself.
-  PONY_ROOT="$REPO_DIR/opencode/ponytail"
-  if [ -f "$PONY_ROOT/.claude-plugin/marketplace.json" ]; then
-    claude plugin marketplace add "$PONY_ROOT" >/dev/null 2>&1 || true
-    if claude plugin list 2>/dev/null | grep -qi "ponytail"; then
-      ok "ponytail Claude Code plugin present"
-    else
-      claude plugin install ponytail@ponytail >/dev/null 2>&1 \
-        && ok "installed ponytail Claude Code plugin" \
-        || warn "ponytail plugin install failed (non-fatal)"
-    fi
-  else
-    warn "ponytail plugin skipped — $PONY_ROOT/.claude-plugin/marketplace.json missing (init the git submodule?)"
-  fi
 else
   info "claude CLI not on PATH — skipping Claude Code config (see https://claude.com/claude-code)"
 fi

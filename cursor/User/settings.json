@@ -68,5 +68,6 @@
         }
     },
     "viraTheme.accent": "Vira",
-    "window.autoDetectColorScheme": false
+    "window.autoDetectColorScheme": false,
+    "cursor.composer.queueMessageDefaultBehavior": "steer"
 }
