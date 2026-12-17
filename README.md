@@ -144,8 +144,7 @@ and are consumed two ways:
 
   Skills are written for Claude Code and carry a `## <harness> harness` mapping
   table for every other harness. Only the five that name harness machinery
-  (`best-of-n`, `bg-subagent`, `deep-review`,
-  `second-opinion`) need a Cursor copy — the opencode copy of those tells the
+  (`bg-subagent`, `review`) need a Cursor copy — the opencode copy of those tells the
   agent it is running in OpenCode and to shell out to `opencode run`, which is
   wrong in Cursor. The other 34 are harness-neutral and link straight through.
   Add a Cursor copy only when a skill genuinely diverges; every fork is a file
@@ -162,9 +161,6 @@ and are consumed two ways:
 ## Notes
 
 - opencode auth lives in `~/.local/share/opencode/` (not in this repo).
-- `opencode/ponytail` is a git submodule — run
-  `git submodule update --init --recursive` after cloning, or `install.sh`
-  will skip the ponytail Claude Code plugin.
 - `install.sh` needs `jq` to register MCP servers into Claude Code's user
   scope; without it that step is skipped with a warning.
 - `install.sh` links config but does **not** install the apps. Two of them are

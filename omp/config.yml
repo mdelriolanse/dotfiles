@@ -26,21 +26,6 @@ update:
 hideThinkingBlock: true
 security:
   enabled: true
-disabledExtensions:
-  - skill:remotion-docs
-  - skill:remotion-elements
-  - skill:remotion-interactivity
-  - skill:remotion-license
-  - skill:remotion-maps
-  - skill:remotion-markup
-  - skill:remotion-multimedia
-  - skill:remotion-render
-  - skill:remotion-saas
-  - skill:remotion-studio
-  - skill:remotion-upgrade
-  - skill:remotion-captions
-  - skill:remotion-create
-  - skill:remotion-best-practices
 display:
   showTokenUsage: true
   showTurnTime: true

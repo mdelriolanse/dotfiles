@@ -1,12 +1,12 @@
 ---
 name: review
-description: Orchestrate a correctness review of the current diff, plus a security review when the change touches auth, persistence, money, or untrusted input. Use when the user types /review.
+description: Orchestrate Bugbot and a code review of the current diff, plus a security review when the change needs hardening or sits on a critical path. Use when the user types /review.
 disable-model-invocation: true
 ---
 
 # review
 
-This session orchestrates. It does not review the diff and it does not fix anything. Do not write a report file. Do not call `resolve-review` or `deep-review`.
+This session orchestrates. It does not review the diff and it does not fix anything. Do not write a report file. Do not ask which review to run.
 
 ## omp harness
 
@@ -16,7 +16,8 @@ This copy runs in omp (Oh My Pi). Map Claude Code terms as follows:
 |---|---|
 | `Agent` tool | `omp -p --no-session` backgrounded with `&`, then `wait` the PIDs |
 | `model: opus` | omit `--model` unless the user named one |
-| `subagent_type: bugbot` | one correctness child (default agent) |
+| `subagent_type: bugbot` | one Bugbot child |
+| code review | one quality child. Cursor's `/code-review` is a built-in command, not a subagent type |
 | `subagent_type: security-review` | one security child, only when the gate below fires |
 | harness re-invokes you when done | `wait` the PIDs, then read the output files |
 
@@ -39,13 +40,18 @@ Empty name list: one sentence, then stop. Do not launch.
 
 ## Security gate
 
-You decide. No classifier agent. Launch security only when the change touches auth, persistence, money, or untrusted input. Use the name list plus a short name/hunk scan (classification only — do not record findings). If the list is ambiguous, launch security.
+You decide. No classifier agent. Launch security only when the change needs hardening or sits on a critical path: auth, persistence, money, untrusted input, or a failure there would be severe. Use the name list plus a short name/hunk scan (classification only — do not record findings). If the list is ambiguous, launch security.
 
 ## Launch
 
-Always exactly one correctness reviewer (logic and correctness bugs). It returns findings only. Launch the security reviewer in parallel only when the gate fires. One of each. Children must not edit files.
+Always two reviewers, in parallel:
 
-Each child starts cold. The prompt includes the absolute repo path, the diff scope, the order to return a markdown table with columns Severity, Location (`file:line`), Finding — or one line if there is nothing — and the order not to edit files.
+- **Bugbot** — logic and correctness bugs.
+- **Code review** — quality of the diff. Do not edit. Leave security findings to the security reviewer.
+
+Launch the security reviewer in parallel only when the gate fires. Children must not edit files.
+
+Each child starts cold. The prompt includes the absolute repo path, the diff scope, which role it is, the order to return a markdown table with columns Severity, Location (`file:line`), Finding — or one line if there is nothing — and the order not to edit files.
 
 ### omp
 
@@ -53,21 +59,23 @@ Omit `--model` unless the user named one. Do not substitute a model.
 
 ```bash
 REPO=$(git rev-parse --show-toplevel)
-omp -p --no-session --cwd "$REPO" "$CORRECTNESS_PROMPT" > /tmp/review-correctness.out 2>&1 &
-PID_C=$!
+omp -p --no-session --cwd "$REPO" "$BUGBOT_PROMPT" > /tmp/review-bugbot.out 2>&1 &
+PID_B=$!
+omp -p --no-session --cwd "$REPO" "$CODE_REVIEW_PROMPT" > /tmp/review-code.out 2>&1 &
+PID_R=$!
 # only when the gate fires
 omp -p --no-session --cwd "$REPO" "$SECURITY_PROMPT" > /tmp/review-security.out 2>&1 &
 PID_S=$!
-wait "$PID_C" ${PID_S:+"$PID_S"}
+wait "$PID_B" "$PID_R" ${PID_S:+"$PID_S"}
 ```
 
 Read the output files only after `wait` returns.
 
 ### Cursor
 
-Use this path only when the Task or Subagent tool's `subagent_type` enum includes both `bugbot` and `security-review`. Then launch those types instead of `omp -p`. If this run is already that reviewer (description `Bugbot` or `Security Review`, or the prompt already has `Full Repository Path:` and `Diff:`), do not launch.
+Launch `bugbot` when that `subagent_type` exists. Code review has no subagent type: launch one `generalPurpose` subagent with the code-review brief above. Launch `security-review` only when the gate fires and that type exists. If this run is already one of those reviewers, do not launch another of the same kind.
 
-One each, in parallel, same gate and same merge. Prompt shape:
+Parallel, same gate, same merge. Prompt shape for Bugbot and Security Review:
 
 ```text
 Full Repository Path: <absolute repository path>

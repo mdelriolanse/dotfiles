@@ -29,9 +29,6 @@ symlinked as a whole — it holds runtime state — so only individual items are
   MCP lives inside `~/.claude.json` (heavy runtime state), so it is registered
   through the CLI rather than symlinked — this makes the servers available in
   every directory. remove-then-add keeps it idempotent.
-- **ponytail** — installed as a native Claude Code plugin from
-  `opencode/ponytail/.claude-plugin` (its commands, hooks, and mode skills).
-  ponytail is a git submodule, so it stays referenced in place rather than copied.
 
 ## Updating
 

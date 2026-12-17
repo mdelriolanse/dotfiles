@@ -22,7 +22,7 @@ Then tell Mateo in one line, e.g. `Logged to wiki: docs/adr/0011-walkable-grid-v
 Rules: one topic per file; update the existing page instead of duplicating; delete what turns out wrong; add/rename/delete a page → update `docs/INDEX.md` in the same change; write for a future session with no context, including the *why*.
 
 ## Review against it
-- Any code review (yours, /code-review, PR review) checks the diff against the wiki: ADR violations, broken invariants, reintroduced past incidents, and changed behavior whose doc didn't change. Cite the page in the finding.
+- Any code review (yours, /review, PR review) checks the diff against the wiki: ADR violations, broken invariants, reintroduced past incidents, and changed behavior whose doc didn't change. Cite the page in the finding.
 
 ## Repos without a wiki
 - No `docs/INDEX.md`: don't scaffold one unprompted. Offer once, then follow whatever docs exist.

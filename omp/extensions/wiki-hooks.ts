@@ -13,7 +13,7 @@ const INDEX_CAP = 8_000;
 const FILE_CAP = 12_000;
 const TOTAL_CAP = 12_000;
 const TRUNC = "\n[truncated]";
-const REVIEW = new Set(["code-review", "review", "deep-review"]);
+const REVIEW = new Set(["review"]);
 const WRITE_TOOLS = new Set(["write", "edit", "apply_patch"]);
 
 function isReviewName(token: string): boolean {

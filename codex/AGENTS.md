@@ -168,24 +168,6 @@ These guidelines are working if:
 
 ---
 
-# Ponytail scope
-
-When Ponytail mode is active (hook or skill), it governs **implementation only**: code shape, scope, YAGNI, stdlib-first, minimal diffs.
-
-It does **not** apply to:
-
-- Git commit messages
-- Pull request titles or bodies
-
-For those, always follow:
-
-- `commit-message-style.mdc` — conventional title, full body with why/bullets/edge cases
-- `skills-cursor/submit-for-review/SKILL.md` — issue + board + PR workflow via `gh`
-
-Ponytail output rules (telegraphic chat, "code first then three lines", output-concision caps) must not shorten commits or PRs. Chat concision and commit/PR prose are separate policies.
-
----
-
 # Context Efficiency Policy
 
 ## Searching before reading

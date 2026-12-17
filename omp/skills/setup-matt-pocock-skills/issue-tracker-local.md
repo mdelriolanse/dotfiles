@@ -1,6 +1,6 @@
 # Issue tracker: Local Markdown
 
-Issues and PRDs for this repo live as markdown files in `.scratch/`.
+Issues and specs for this repo live as markdown files in `.scratch/`. That is the tracker, not the wiki. The wiki is `CONTEXT.md`, `docs/adr/`, `docs/incidents/`, `CLAUDE.md`, `docs/`, and `docs/INDEX.md`.
 
 ## Conventions
 
